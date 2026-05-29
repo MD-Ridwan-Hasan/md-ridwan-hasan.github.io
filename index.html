@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Copywriter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ===================== CONFIG ===================== */
+  :root {
+    --name: "Your Name";
+    --accent: #C8933A;
+    --accent-light: #f0dbb7;
+    --bg: #0f0e0d;
+    --surface: #1a1917;
+    --surface2: #242220;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0ede8;
+    --muted: #9a968f;
+    --muted2: #6b675f;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --radius: 6px;
+    --radius-lg: 12px;
+    --max: 900px;
+    --nav-height: 60px;
+  }
+ 
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+ 
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+ 
+  /* ===================== NAV ===================== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--nav-height);
+    background: rgba(15,14,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(1.5rem, 5vw, 3rem);
+  }
+ 
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+ 
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+ 
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+ 
+  .nav-links a:hover { color: var(--text); }
+ 
+  .nav-cta {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent) !important;
+    border: 1px solid rgba(200,147,58,0.35);
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius);
+    transition: background 0.2s !important;
+  }
+ 
+  .nav-cta:hover { background: rgba(200,147,58,0.1) !important; }
+ 
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+ 
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--muted);
+    transition: all 0.25s;
+  }
+ 
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem clamp(1.5rem, 5vw, 3rem);
+    z-index: 99;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+ 
+  .mobile-menu a {
+    font-size: 15px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+ 
+  .mobile-menu.open { display: flex; }
+ 
+  /* ===================== HERO ===================== */
+  #hero {
+    min-height: calc(100vh - var(--nav-height));
+    display: flex;
+    align-items: center;
+    padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 3rem);
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+ 
+  .hero-inner { max-width: 640px; }
+ 
+  .hero-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(200,147,58,0.12);
+    border: 1px solid rgba(200,147,58,0.25);
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+  }
+ 
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+ 
+  .hero-headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+ 
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 520px;
+    margin-bottom: 2rem;
+  }
+ 
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+ 
+  .btn-primary {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 0.7rem 1.5rem;
+    border-radius: var(--radius);
+    transition: opacity 0.2s;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+  }
+ 
+  .btn-primary:hover { opacity: 0.88; }
+ 
+  .btn-ghost {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted);
+    padding: 0.7rem 1.5rem;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+ 
+  .btn-ghost:hover { border-color: var(--muted2); color: var(--text); }
+ 
+  .hero-stats {
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+ 
+  .stat-item {}
+ 
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: var(--text);
+    display: block;
+  }
+ 
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted2);
+  }
+ 
+  /* ===================== SECTION CHROME ===================== */
+  section { padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 3rem); }
+ 
+  .container { max-width: var(--max); margin: 0 auto; }
+ 
+  .section-header { margin-bottom: 2.5rem; }
+ 
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+ 
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    line-height: 1.2;
+    color: var(--text);
+  }
+ 
+  .section-desc {
+    margin-top: 0.75rem;
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 540px;
+  }
+ 
+  /* ===================== PORTFOLIO SECTIONS ===================== */
+  .portfolio-section {
+    border-top: 1px solid var(--border);
+  }
+ 
+  /* work grid */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+    gap: 1.25rem;
+  }
+ 
+  .work-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+ 
+  .work-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-2px);
+  }
+ 
+  .work-card-preview {
+    background: var(--surface2);
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    color: var(--muted2);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  /* email preview style */
+  .preview-email {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    width: 100%;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+ 
+  .email-line {
+    display: block;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--muted2);
+    opacity: 0.35;
+  }
+ 
+  .preview-ad {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    width: 100%;
+  }
+ 
+  .ad-headline-mock {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--muted);
+    text-align: center;
+    opacity: 0.6;
+  }
+ 
+  .ad-cta-mock {
+    font-size: 11px;
+    background: rgba(200,147,58,0.25);
+    color: var(--accent);
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    align-self: center;
+  }
+ 
+  .preview-lp {
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.25rem;
+    width: 100%;
+    align-items: flex-start;
+  }
+ 
+  .lp-hero-mock {
+    height: 12px;
+    width: 70%;
+    border-radius: 3px;
+    background: var(--muted);
+    opacity: 0.3;
+  }
+ 
+  .lp-body-mock {
+    height: 7px;
+    border-radius: 3px;
+    background: var(--muted2);
+    opacity: 0.2;
+  }
+ 
+  .lp-btn-mock {
+    height: 22px;
+    width: 90px;
+    border-radius: 4px;
+    background: var(--accent);
+    opacity: 0.4;
+    margin-top: 4px;
+  }
+ 
+  .work-card-body {
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+ 
+  .work-tag {
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+ 
+  .work-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+ 
+  .work-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 0.9rem;
+  }
+ 
+  .work-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted2);
+  }
+ 
+  .work-link {
+    font-size: 13px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: gap 0.2s;
+  }
+ 
+  .work-card:hover .work-link { gap: 0.5rem; }
+ 
+  .placeholder-card {
+    border: 1px dashed var(--border2);
+    border-radius: var(--radius-lg);
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--muted2);
+    font-size: 13px;
+    cursor: default;
+    transition: border-color 0.2s;
+  }
+ 
+  .placeholder-card:hover { border-color: var(--muted2); }
+ 
+  .placeholder-icon {
+    font-size: 1.5rem;
+    opacity: 0.4;
+  }
+ 
+  /* ===================== ABOUT ===================== */
+  #about {
+    border-top: 1px solid var(--border);
+  }
+ 
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 3rem;
+    align-items: start;
+  }
+ 
+  .about-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted2);
+    margin-bottom: 0.5rem;
+  }
+ 
+  .about-name {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+ 
+  .about-tagline {
+    font-size: 14px;
+    color: var(--accent);
+    border-left: 2px solid var(--accent);
+    padding-left: 0.75rem;
+    margin-bottom: 1.25rem;
+    font-style: italic;
+  }
+ 
+  .about-bio {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.85;
+  }
+ 
+  .about-bio p + p { margin-top: 1rem; }
+ 
+  .skills-list {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+ 
+  .skill-tag {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+  }
+ 
+  /* ===================== PROCESS ===================== */
+  #process {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+ 
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+ 
+  .step {
+    padding: 1.25rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+ 
+  .step-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: rgba(200,147,58,0.3);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+ 
+  .step-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+ 
+  .step-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+ 
+  /* ===================== TESTIMONIALS ===================== */
+  #testimonials {
+    border-top: 1px solid var(--border);
+  }
+ 
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 1.25rem;
+  }
+ 
+  .testi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+  }
+ 
+  .testi-quote {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.55;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+    font-style: italic;
+  }
+ 
+  .testi-mark {
+    color: var(--accent);
+    font-style: normal;
+    margin-right: 0.25rem;
+    font-size: 1.4rem;
+    line-height: 0;
+    vertical-align: -0.2rem;
+  }
+ 
+  .testi-author {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+ 
+  .testi-role {
+    font-size: 12px;
+    color: var(--muted2);
+    margin-top: 0.2rem;
+  }
+ 
+  /* ===================== CONTACT ===================== */
+  #contact {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+ 
+  .contact-inner {
+    max-width: 560px;
+  }
+ 
+  .contact-links {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+ 
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    color: var(--muted);
+    transition: border-color 0.2s, color 0.2s;
+  }
+ 
+  .contact-link:hover { border-color: var(--border2); color: var(--text); }
+ 
+  .contact-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--surface2);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+ 
+  .contact-link-label { flex: 1; }
+ 
+  .contact-link-value {
+    font-size: 13px;
+    color: var(--accent);
+  }
+ 
+  /* ===================== FOOTER ===================== */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.75rem clamp(1.5rem, 5vw, 3rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted2);
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    max-width: 100%;
+  }
+ 
+  /* ===================== MODAL ===================== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 200;
+    overflow-y: auto;
+    padding: 2rem 1rem;
+  }
+ 
+  .modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+ 
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-lg);
+    max-width: 640px;
+    width: 100%;
+    padding: 2rem;
+    position: relative;
+    margin: auto;
+  }
+ 
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+ 
+  .modal-close:hover { color: var(--text); }
+ 
+  .modal-tag {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+ 
+  .modal-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+ 
+  .modal-client {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+ 
+  .modal-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.25rem 0;
+  }
+ 
+  .modal-body {
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.8;
+    white-space: pre-wrap;
+  }
+ 
+  .modal-body strong { color: var(--text); font-weight: 500; }
+ 
+  .modal-result {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    background: rgba(200,147,58,0.08);
+    border: 1px solid rgba(200,147,58,0.2);
+    border-radius: var(--radius);
+    font-size: 13px;
+    color: var(--muted);
+  }
+ 
+  .modal-result strong { color: var(--accent); }
+ 
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- ====== NAV ====== -->
+<nav>
+  <!-- EDIT: Change this to your name -->
+  <a href="#hero" class="nav-logo">Your Name</a>
+ 
+  <ul class="nav-links">
+    <li><a href="#emails">Emails</a></li>
+    <li><a href="#ads">Ads</a></li>
+    <li><a href="#landing-pages">Landing Pages</a></li>
+    <li><a href="#about">About</a></li>
+    <!-- ADD MORE NAV LINKS HERE -->
+    <li><a href="#contact" class="nav-cta">Work With Me</a></li>
+  </ul>
+ 
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+ 
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#emails" onclick="toggleMenu()">Emails</a>
+  <a href="#ads" onclick="toggleMenu()">Ads</a>
+  <a href="#landing-pages" onclick="toggleMenu()">Landing Pages</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#contact" onclick="toggleMenu()">Work With Me</a>
+</div>
+ 
+<!-- ====== HERO ====== -->
+<section id="hero">
+  <div class="hero-inner">
+    <!-- EDIT: tagline pill -->
+    <span class="hero-tag">Direct-Response Copywriter</span>
+ 
+    <!-- EDIT: headline -->
+    <h1 class="hero-headline">
+      Copy that converts.<br><em>Not just looks good.</em>
+    </h1>
+ 
+    <!-- EDIT: sub-headline -->
+    <p class="hero-sub">
+      I write emails, ads, and landing pages for DTC and coaching brands
+      that move people to act — using psychology-first research, not guesswork.
+    </p>
+ 
+    <div class="hero-actions">
+      <a href="#emails" class="btn-primary">See My Work</a>
+      <a href="#contact" class="btn-ghost">Get In Touch</a>
+    </div>
+ 
+    <!-- EDIT: swap out stats or remove this block -->
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">3+</span>
+        <span class="stat-label">Years Writing</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">20+</span>
+        <span class="stat-label">Projects Completed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">2</span>
+        <span class="stat-label">Niches</span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ====== EMAIL COPY ====== -->
+<section id="emails" class="portfolio-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">01 — Email Copy</p>
+      <h2 class="section-title">Emails that get opened<br>and get clicked.</h2>
+      <p class="section-desc">
+        From welcome sequences to promotional campaigns — written to build trust, seed desire, and drive action.
+      </p>
+    </div>
+ 
+    <div class="work-grid">
+ 
+      <!-- ── CARD 1 ── EDIT or duplicate this block to add a piece -->
+      <div class="work-card" onclick="openModal('email-1')">
+        <div class="work-card-preview preview-email">
+          <!-- visual mock of email lines -->
+          <div style="width:100%; padding: 1rem 1.25rem; display:flex; flex-direction:column; gap:6px;">
+            <div style="height:9px; width:55%; border-radius:4px; background:var(--muted); opacity:0.3;"></div>
+            <div style="height:7px; width:90%; border-radius:4px; background:var(--muted2); opacity:0.2;"></div>
+            <div style="height:7px; width:82%; border-radius:4px; background:var(--muted2); opacity:0.2;"></div>
+            <div style="height:7px; width:70%; border-radius:4px; background:var(--muted2); opacity:0.2;"></div>
+            <div style="height:7px; width:78%; border-radius:4px; background:var(--muted2); opacity:0.15;"></div>
+            <div style="margin-top:6px; height:22px; width:100px; border-radius:4px; background:var(--accent); opacity:0.45;"></div>
+          </div>
+        </div>
+        <div class="work-card-body">
+          <p class="work-tag">Email Copy</p>
+          <!-- EDIT: card title and description -->
+          <h3 class="work-title">Success School — Promotional Email</h3>
+          <p class="work-desc">Direct-response email for an Australian business education company. Hook-led, objection-aware, strong CTA.</p>
+          <div class="work-meta">
+            <span>Business Coaching</span>
+            <span class="work-link">Read it →</span>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ── PLACEHOLDER — replace with real card when ready ── -->
+      <div class="placeholder-card">
+        <div class="placeholder-icon">+</div>
+        <span>Add another email piece</span>
+      </div>
+ 
+      <div class="placeholder-card">
+        <div class="placeholder-icon">+</div>
+        <span>Add another email piece</span>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+<!-- ====== ADS ====== -->
+<section id="ads" class="portfolio-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">02 — Ad Copy</p>
+      <h2 class="section-title">Hooks that stop the scroll.<br>Copy that finishes the job.</h2>
+      <p class="section-desc">
+        Meta ads, Facebook ads, and UGC scripts — written to interrupt, connect, and convert.
+      </p>
+    </div>
+ 
+    <div class="work-grid">
+ 
+      <!-- ── CARD ── -->
+      <div class="work-card" onclick="openModal('ad-1')">
+        <div class="work-card-preview preview-ad" style="flex-direction:column; display:flex; align-items:center; justify-content:center; gap:0.5rem;">
+          <div style="font-family:var(--serif); font-size:0.95rem; color:var(--muted); opacity:0.55; text-align:center; padding: 0 1rem;">
+            "You're not aging wrong.<br>You're just missing this."
+          </div>
+          <div style="font-size:11px; background:rgba(200,147,58,0.2); color:var(--accent); padding:0.25rem 0.85rem; border-radius:999px;">Shop Now</div>
+        </div>
+        <div class="work-card-body">
+          <p class="work-tag">Meta Ad</p>
+          <h3 class="work-title">Retinol Skincare — Facebook Ad</h3>
+          <p class="work-desc">Scroll-stopping hook + body copy targeting women 35–55 for a DTC retinol brand. UGC-style, conversation-first.</p>
+          <div class="work-meta">
+            <span>Skincare / DTC</span>
+            <span class="work-link">Read it →</span>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="placeholder-card">
+        <div class="placeholder-icon">+</div>
+        <span>Add another ad piece</span>
+      </div>
+ 
+      <div class="placeholder-card">
+        <div class="placeholder-icon">+</div>
+        <span>Add another ad piece</span>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+<!-- ====== LANDING PAGES ====== -->
+<section id="landing-pages" class="portfolio-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">03 — Landing Pages</p>
+      <h2 class="section-title">Pages built to convert<br>cold traffic into buyers.</h2>
+      <p class="section-desc">
+        Sales pages, VSLs, and opt-in pages — structured to move prospects through the funnel from skeptic to buyer.
+      </p>
+    </div>
+ 
+    <div class="work-grid">
+ 
+      <div class="work-card" onclick="openModal('lp-1')">
+        <div class="work-card-preview preview-lp" style="display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:6px; padding: 1.25rem;">
+          <div style="height:11px; width:65%; border-radius:3px; background:var(--muted); opacity:0.28;"></div>
+          <div style="height:7px; width:90%; border-radius:3px; background:var(--muted2); opacity:0.18;"></div>
+          <div style="height:7px; width:80%; border-radius:3px; background:var(--muted2); opacity:0.18;"></div>
+          <div style="height:7px; width:75%; border-radius:3px; background:var(--muted2); opacity:0.14;"></div>
+          <div style="margin-top:6px; height:22px; width:110px; border-radius:4px; background:var(--accent); opacity:0.42;"></div>
+        </div>
+        <div class="work-card-body">
+          <p class="work-tag">Sales Page</p>
+          <h3 class="work-title">Leadership Course — Sales Page</h3>
+          <p class="work-desc">Long-form sales page for a communication and leadership course. Pain-led opening, authority stack, objection-kill close.</p>
+          <div class="work-meta">
+            <span>Business Coaching</span>
+            <span class="work-link">Read it →</span>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="placeholder-card">
+        <div class="placeholder-icon">+</div>
+        <span>Add another landing page</span>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+<!-- ====== ADD MORE SECTIONS HERE ======
+  Copy this block and change:
+  1. id="your-section-id"
+  2. section-eyebrow number and label
+  3. section-title and section-desc
+  4. Card content + modal data
+-->
+<!--
+<section id="social-media" class="portfolio-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">04 — Social Media</p>
+      <h2 class="section-title">Captions that build<br>audiences and trust.</h2>
+    </div>
+    <div class="work-grid">
+      ... cards go here ...
+    </div>
+  </div>
+</section>
+-->
+ 
+<!-- ====== ABOUT ====== -->
+<section id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div>
+        <p class="about-label">About</p>
+        <!-- EDIT: your name -->
+        <h2 class="about-name">Your Name</h2>
+        <!-- EDIT: your tagline -->
+        <p class="about-tagline">Copy Immersion — research-first copywriting</p>
+ 
+        <p class="about-bio">
+          <!-- EDIT: your bio -->
+          I'm a direct-response copywriter specializing in DTC skincare and business coaching brands.
+        </p>
+        <p class="about-bio" style="margin-top:0.75rem;">
+          Before I write a single word, I go deep into buyer psychology — interviewing the customer avatar, 
+          mapping hidden objections, and finding the emotional friction that's actually blocking the sale. 
+          That's what I call Copy Immersion.
+        </p>
+ 
+        <!-- EDIT: your skills/specialities -->
+        <div class="skills-list">
+          <span class="skill-tag">Email Sequences</span>
+          <span class="skill-tag">Meta Ads</span>
+          <span class="skill-tag">Sales Pages</span>
+          <span class="skill-tag">VSL Scripts</span>
+          <span class="skill-tag">UGC Scripts</span>
+          <span class="skill-tag">YouTube Ads</span>
+          <span class="skill-tag">Instagram Captions</span>
+        </div>
+      </div>
+ 
+      <div>
+        <!-- Process / value props -->
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.5rem; margin-bottom:1.25rem;">
+          <p style="font-size:13px; color:var(--muted2); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.75rem;">What you get</p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.7rem;">
+            <li style="font-size:14px; color:var(--muted); display:flex; gap:0.6rem; align-items:flex-start;">
+              <span style="color:var(--accent); flex-shrink:0; margin-top:2px;">✓</span>
+              Deep research into your buyer's psychology before writing begins
+            </li>
+            <li style="font-size:14px; color:var(--muted); display:flex; gap:0.6rem; align-items:flex-start;">
+              <span style="color:var(--accent); flex-shrink:0; margin-top:2px;">✓</span>
+              Copy that addresses real objections, not assumed ones
+            </li>
+            <li style="font-size:14px; color:var(--muted); display:flex; gap:0.6rem; align-items:flex-start;">
+              <span style="color:var(--accent); flex-shrink:0; margin-top:2px;">✓</span>
+              One round of revisions included on every project
+            </li>
+            <li style="font-size:14px; color:var(--muted); display:flex; gap:0.6rem; align-items:flex-start;">
+              <span style="color:var(--accent); flex-shrink:0; margin-top:2px;">✓</span>
+              Fast turnaround and clear communication throughout
+            </li>
+          </ul>
+        </div>
+ 
+        <!-- EDIT: certifications or social proof -->
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.25rem 1.5rem; display:flex; gap:1rem; align-items:flex-start;">
+          <div style="font-size:1.4rem; flex-shrink:0; opacity:0.6;">🎓</div>
+          <div>
+            <p style="font-size:13px; font-weight:500; color:var(--text); margin-bottom:0.25rem;">Alison Certified — Copywriting</p>
+            <p style="font-size:12px; color:var(--muted2);">Tyson 4D 10k Client Getting Roadmap Graduate</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ====== PROCESS ====== -->
+<section id="process">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">How It Works</p>
+      <h2 class="section-title">From brief to delivered.</h2>
+    </div>
+ 
+    <div class="steps">
+      <!-- EDIT: steps of your process -->
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Research & Immersion</div>
+        <p class="step-desc">I dig into your avatar, competitors, and the emotional friction blocking your sale before touching the copy.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Strategy Call or Brief</div>
+        <p class="step-desc">We align on the goal, the offer, and the one thing the copy needs to do. No assumptions.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">First Draft</div>
+        <p class="step-desc">I write the copy using what the research surfaced — not generic frameworks or AI-padded filler.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">Revise & Deliver</div>
+        <p class="step-desc">One revision round included. You get clean, paste-ready copy and a short walk-through of the decisions made.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ====== TESTIMONIALS ====== -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">What Clients Say</p>
+      <h2 class="section-title">Don't take my word for it.</h2>
+    </div>
+ 
+    <div class="testi-grid">
+      <!-- EDIT: replace with real testimonials, or delete this section until you have them -->
+      <div class="testi-card">
+        <p class="testi-quote">
+          <span class="testi-mark">"</span>Add a real testimonial here when you have one. Even a short Upwork review works perfectly.
+        </p>
+        <p class="testi-author">Client Name</p>
+        <p class="testi-role">Role · Company</p>
+      </div>
+ 
+      <div class="testi-card">
+        <p class="testi-quote">
+          <span class="testi-mark">"</span>Another testimonial slot. One or two strong ones beat five weak ones every time.
+        </p>
+        <p class="testi-author">Client Name</p>
+        <p class="testi-role">Role · Company</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ====== CONTACT ====== -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="section-header">
+        <p class="section-eyebrow">Work With Me</p>
+        <h2 class="section-title">Ready to work together?</h2>
+        <p class="section-desc" style="margin-top:0.75rem;">
+          <!-- EDIT: your availability / pitch -->
+          I take on a limited number of projects per month. If you have a launch coming up or a funnel that needs fixing, reach out now.
+        </p>
+      </div>
+ 
+      <div class="contact-links">
+        <!-- EDIT: your contact details -->
+        <a href="mailto:your@email.com" class="contact-link">
+          <div class="contact-icon">✉</div>
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-value">your@email.com</span>
+        </a>
+        <a href="https://www.upwork.com" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-icon">↗</div>
+          <span class="contact-link-label">Upwork</span>
+          <span class="contact-link-value">View profile →</span>
+        </a>
+        <a href="https://www.freelancer.com" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-icon">↗</div>
+          <span class="contact-link-label">Freelancer.com</span>
+          <span class="contact-link-value">View profile →</span>
+        </a>
+        <!-- ADD more contact links as needed -->
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ====== FOOTER ====== -->
+<footer>
+  <!-- EDIT: your name -->
+  <span>© 2025 Your Name — Copywriter</span>
+  <span style="color:var(--muted2);">Built to convert.</span>
+</footer>
+ 
+<!-- ============================
+     MODALS — add/edit copy here
+     ============================ -->
+ 
+<!-- EMAIL 1 MODAL — EDIT this content -->
+<div class="modal-overlay" id="modal-email-1">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('email-1')">✕</button>
+    <p class="modal-tag">Email Copy</p>
+    <h2 class="modal-title">Success School — Promotional Email</h2>
+    <p class="modal-client">Client: Success School (Australian Business Education) · Project Type: Promotional Campaign Email</p>
+    <hr class="modal-divider">
+    <div class="modal-body">
+<!-- PASTE YOUR COPY BELOW — it shows exactly as written -->
+<strong>Subject line:</strong> The reason most people don't finish what they start
+ 
+Most people aren't lazy.
+ 
+They just never got shown a system.
+ 
+Success School exists for one reason — to give driven people the exact framework that separates the people who build something from the people who almost did.
+ 
+For the next 72 hours, enrollment is open at the lowest price we've offered all year.
+ 
+Inside, you get:
+ 
+— The 5-stage business roadmap used by 1,400+ graduates
+— Live monthly coaching calls
+— A private community of people doing the same damn work
+ 
+This isn't a course you buy and forget.
+ 
+It's a program you actually use.
+ 
+[Enroll Before Friday — Lock In Your Rate]
+ 
+See you inside.
+</div>
+    <div class="modal-result">
+      <!-- EDIT: add result/context note if you have one -->
+      <strong>Context:</strong> Spec work. Written as part of a live pitch to Success School. Structured around objection-removal and urgency without hype.
+    </div>
+  </div>
+</div>
+ 
+<!-- AD 1 MODAL — EDIT this content -->
+<div class="modal-overlay" id="modal-ad-1">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('ad-1')">✕</button>
+    <p class="modal-tag">Meta Ad Copy</p>
+    <h2 class="modal-title">Retinol Skincare — Facebook Ad</h2>
+    <p class="modal-client">Client: Spec / DTC Skincare · Target: Women 35–55 · Format: UGC-style Feed Ad</p>
+    <hr class="modal-divider">
+    <div class="modal-body">
+<strong>Hook:</strong>
+You're not aging wrong. You're just missing this.
+ 
+<strong>Body:</strong>
+I spent 3 years trying every moisturizer on the shelf.
+ 
+Nothing was working.
+ 
+Then my dermatologist mentioned retinol.
+ 
+Not the fancy stuff. Not the $200 serum. The clinical dose that actually rebuilds your skin at the cellular level.
+ 
+I tried it for 60 days.
+ 
+The difference was real enough that three people asked if I'd had something done.
+ 
+I hadn't.
+ 
+If you're dealing with fine lines, uneven texture, or skin that just looks tired — this is worth trying.
+ 
+[Shop the Retinol Set — Free Shipping Today]
+ 
+<strong>CTA:</strong> Shop Now
+</div>
+    <div class="modal-result">
+      <strong>Context:</strong> Spec work for DTC retinol brand. Written in UGC/testimonial style to pass the pattern interrupt test and feel native to the feed.
+    </div>
+  </div>
+</div>
+ 
+<!-- LANDING PAGE 1 MODAL — EDIT this content -->
+<div class="modal-overlay" id="modal-lp-1">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('lp-1')">✕</button>
+    <p class="modal-tag">Sales Page</p>
+    <h2 class="modal-title">Leadership Course — Sales Page</h2>
+    <p class="modal-client">Client: Spec / Business Coaching · Format: Long-form Sales Page (excerpt)</p>
+    <hr class="modal-divider">
+    <div class="modal-body">
+<strong>Headline:</strong>
+Most People Are One Conversation Away From the Promotion They've Been Waiting For.
+ 
+They Just Don't Know How to Have It.
+ 
+<strong>Sub-headline:</strong>
+This course teaches you the communication skills your company assumed you already had.
+ 
+---
+ 
+<strong>Opening:</strong>
+You don't get passed over for leadership because you're not smart enough.
+ 
+You get passed over because nobody taught you how to communicate like a leader.
+ 
+Not how to sound confident. Not how to smile more.
+ 
+How to actually move people — in one-on-ones, in presentations, and in the moments that count.
+ 
+That's what this course teaches.
+ 
+Specifically. Practically. No fluff.
+ 
+---
+ 
+<strong>CTA Section:</strong>
+The people in the room who get taken seriously aren't the ones with the most credentials.
+ 
+They're the ones who learned this.
+ 
+[Start the Course Today — 30-Day Money Back Guarantee]
+</div>
+    <div class="modal-result">
+      <strong>Context:</strong> Spec work. Excerpt from a full 1,200-word sales page. Pain-first opening, authority built through mechanism (not credentials), objection-kill close.
+    </div>
+  </div>
+</div>
+ 
+ 
+<!-- ====== SCRIPTS ====== -->
+<script>
+  function toggleMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+ 
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+ 
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+ 
+  // close on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+ 
+  // close on Escape
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => {
+        m.classList.remove('open');
+      });
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+</body>
+</html>
+ 
